@@ -1,0 +1,33 @@
+# Grimalkin *(título de trabalho)*
+
+> Quatro gatos sobreviveram ao fim do mundo. Agora vão ter que salvá-lo.
+
+Roguelike de ação **3D estilizado em top-down (câmera isométrica 3/4)** com **co-op para até 4 jogadores**. Os lugares sem jogador são preenchidos por **companheiros controlados por IA**. Uma entidade cósmica antiga, que ninguém conhecia, apagou a humanidade. A guardiã da Terra escolhe os quatro gatos que restaram para **reiniciar o planeta** antes que ele seja devorado de vez, e para destruir a entidade.
+
+![Key art](docs/referencias/key-art-os-quatro-gatos.png)
+
+## Documentação
+
+| Arquivo | Conteúdo |
+|---|---|
+| [docs/01-enredo.md](docs/01-enredo.md) | Lore, a entidade, a guardiã, estrutura em atos, finais |
+| [docs/02-personagens.md](docs/02-personagens.md) | **Aparência canônica** dos 4 gatos (a partir da key art), personalidade e papel |
+| [docs/03-gameplay.md](docs/03-gameplay.md) | Loop roguelike, combate, habilidades de cada classe, co-op e IA |
+| [docs/04-inimigos.md](docs/04-inimigos.md) | Bestiário: os Apagados e as criaturas míticas (brasileiras, gregas, egípcias etc.) |
+| [docs/05-mundo-e-mapas.md](docs/05-mundo-e-mapas.md) | Biomas, geração procedural, hub |
+| [docs/06-direcao-de-arte.md](docs/06-direcao-de-arte.md) | Estilo visual, câmera, paleta, áudio |
+| [docs/07-tecnico.md](docs/07-tecnico.md) | Engine sugerida, arquitetura, rede |
+| [docs/08-roadmap.md](docs/08-roadmap.md) | Fases de produção e marcos |
+| [docs/DECISOES.md](docs/DECISOES.md) | Registro de decisões tomadas e perguntas em aberto |
+
+## Os quatro gatos
+
+**Lumi** (Mago/Druida) · **Potira** (Curandeira) · **Yaguara** (Paladino berserker) · **Kage** (Samurai)
+
+## Fonte da verdade visual
+
+`docs/referencias/key-art-os-quatro-gatos.png` é a **referência canônica** da aparência dos personagens. Qualquer arte, modelo ou sprite deve manter o que aparece nela. Os detalhes estão descritos em [docs/02-personagens.md](docs/02-personagens.md).
+
+## Status
+
+**Fase 0: conceito/pré-produção.** Ainda não há código. Veja [docs/08-roadmap.md](docs/08-roadmap.md).
