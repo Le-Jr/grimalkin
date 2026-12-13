@@ -18,6 +18,12 @@ extends Resource
 @export var dash_cooldown: float = 0.6
 @export var iframe_duration: float = 0.25
 
+@export_group("Visual")
+## Modelo 3D (glTF exportado de art/blender/). Sem modelo, o gato aparece como cápsula cinza.
+@export var model: PackedScene
+## Escala do modelo no jogo. Cabeça e ícones podem ser exagerados para ler na câmera de cima.
+@export var model_scale: float = 1.0
+
 @export_group("Protótipo")
 ## Cor da cápsula no protótipo cinza. Não é arte: a aparência canônica está em docs/02-personagens.md.
 @export var proto_color: Color = Color.GRAY

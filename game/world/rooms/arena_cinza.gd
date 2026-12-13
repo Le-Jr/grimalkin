@@ -57,6 +57,17 @@ func _add_lighting() -> void:
 	env.ambient_light_color = Color(0.55, 0.5, 0.6)
 	env.ambient_light_energy = 0.6
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# Céu de pôr do sol só para reflexos (metal do chapéu, latão); o fundo continua cor sólida.
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.35, 0.38, 0.5)
+	sky_mat.sky_horizon_color = Color(0.95, 0.7, 0.45)
+	sky_mat.ground_horizon_color = Color(0.5, 0.42, 0.38)
+	sky_mat.ground_bottom_color = Color(0.25, 0.22, 0.22)
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.glow_enabled = true
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)

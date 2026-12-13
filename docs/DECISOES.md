@@ -22,6 +22,7 @@ Registre aqui toda decisão de design (com data e motivo) e mova perguntas de "E
 | 2026-12-08 | Antagonista: entidade cósmica antiga e desconhecida. Missão dada pela protetora da Terra: reiniciar o planeta e destruir a entidade | Pedido do criador |
 | 2026-12-13 | **Projeto iniciado em Godot 4.7.2 com GDScript**, `project.godot` na raiz do repositório e código em `game/` | Versão instalada na máquina. GDScript itera rápido e não exige .NET. Reversível enquanto o código for pequeno |
 | 2026-12-13 | Código com identificadores em inglês e comentários em PT-BR. Textos do jogo em `game/i18n/textos.csv` | Segue a API do Godot e os nomes da arquitetura (doc 07). Localização desde o dia 1 |
+| 2026-12-13 | **Modelos dos gatos gerados por script no Blender 5.3** (`art/blender/`) → glTF → Godot. Low-poly estilizado com acessórios em peças separadas; começa pela Lumi | Escolha do criador. Gratuito, reprodutível e versionável. Base para o protótipo, não arte final |
 | 2026-12-13 | Gatos não colidem entre si (só com o mundo) | Co-op em tela compartilhada sem gatos se bloqueando. Revisar quando houver empurrões/knockback |
 
 ## Propostas (aguardando aprovação)
@@ -36,6 +37,7 @@ Registre aqui toda decisão de design (com data e motivo) e mova perguntas de "E
 | Reinício como loop temporal na história; manter só o contador de **Ciclo** para diálogos de "já vi isso" | [01](01-enredo.md), [03](03-gameplay.md) |
 | Chapéu de alumínio / olhos fechados / coroa de espinhos / encarar o sussurro como motivo de cada um ter sobrevivido | [01](01-enredo.md) |
 | Co-op local primeiro, online depois | [07](07-tecnico.md) |
+| Modelo da Lumi em **escala 1,25** no jogo para ler melhor na câmera de cima (`model_scale` no `.tres`). A câmera talvez precise de mais zoom: os gatos ainda ficam pequenos | [06](06-direcao-de-arte.md) |
 | Recarga de **1 s** na troca de gato no solo (já no protótipo, fácil de mudar em `Party.SWAP_COOLDOWN`) | [03](03-gameplay.md) |
 
 ## Em aberto
@@ -46,3 +48,4 @@ Registre aqui toda decisão de design (com data e motivo) e mova perguntas de "E
 - [ ] **Ecos** (parte das melhorias sobrevive ao reinício): manter como possibilidade. Avaliar em playtest ou como modo mais leve.
 - [ ] **Tamanho da equipe e orçamento**, que definem o escopo real.
 - [ ] Ordem dos atos fixa ou escolhida pelo jogador?
+- [ ] **Lado da luneta e da lanterna da Lumi:** `02-personagens.md` diz "luneta do lado esquerdo dele", mas na key art a luneta está do lado direito *dele* (esquerda de quem olha) e a lanterna do lado esquerdo. O modelo segue a key art; corrigir o texto ou o modelo.

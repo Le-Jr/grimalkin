@@ -54,4 +54,10 @@ game/
   ui/                   # HUD
   i18n/textos.csv       # todos os textos, EN e PT-BR
 tests/                  # testes headless
+assets/characters/      # modelos .glb importados pelo Godot (gerados, não edite à mão)
+assets/import/          # scripts de pós-importação do Godot
+art/blender/            # scripts do Blender que geram os modelos (fonte da verdade do 3D)
+art/renders/            # renders de conferência dos modelos
 ```
+
+**Modelos 3D:** requer **Blender 5.3**. Para regenerar a Lumi: `blender -b --python-exit-code 1 -P art/blender/lumi.py -- --render` (exporta `assets/characters/lumi/lumi.glb` e renderiza vistas em `art/renders/`).

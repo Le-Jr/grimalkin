@@ -12,6 +12,9 @@
 - [ ] Moodboard por bioma
 - [ ] Concept art: turnaround (frente/lado/costas/top-down) de cada gato, fiel à key art
 - [ ] Teste de estilo 3D: 1 gato (sugestão: Lumi, o Mago) modelado com shader painterly + pelo, validado na câmera top-down
+  - [x] Lumi modelada em low-poly estilizado (Blender por script, ~19k tris) e no jogo *(2026-12-13)*
+  - [ ] Shader painterly, pelo (shells) e rim light
+  - [ ] Rig e animações (andar, esquiva, idle)
 - [ ] Teste de shader de pelo e física de capa no Godot
 
 ## Fase 1: Protótipo de combate (cinza)

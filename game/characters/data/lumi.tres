@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CatData" format=3]
 
 [ext_resource type="Script" path="res://game/characters/cat_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://assets/characters/lumi/lumi.glb" id="2_model"]
 
 [resource]
 script = ExtResource("1_data")
@@ -13,4 +14,6 @@ dash_speed = 18.0
 dash_duration = 0.18
 dash_cooldown = 0.6
 iframe_duration = 0.25
+model = ExtResource("2_model")
+model_scale = 1.25
 proto_color = Color(0.94, 0.86, 0.7, 1)

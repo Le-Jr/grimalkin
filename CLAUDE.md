@@ -8,6 +8,8 @@ Projeto de jogo: action-roguelike top-down co-op (até 4, com IA) com quatro gat
 - Nenhum texto visível fixo no código: use chaves em `game/i18n/textos.csv` (EN + PT-BR) e `tr()`.
 - Gatos só executam `Intent`; quem decide é o controller (`PlayerController`, `AIController`, depois rede). Não leia input dentro do `Cat`.
 - Valores de balanceamento ficam nos `.tres` de `game/characters/data/`, não no código.
+- Modelos 3D são gerados por script em `art/blender/*.py` (Blender 5.3 em `C:/Program Files/Blender Foundation/Blender 5.3/blender.exe`). Edite o script, não o `.glb`. Depois de regenerar, confira os renders de `art/renders/` contra a key art e rode `--import` no Godot.
+- Os `.glb` de gato usam `assets/import/cat_model_import.gd` como script de importação (liga a cor de vértice da pelagem).
 
 ## Antes de qualquer trabalho
 1. Leia `README.md` e `docs/DECISOES.md` (o que está decidido, o que está proposto e o que está em aberto).

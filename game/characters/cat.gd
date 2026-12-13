@@ -25,9 +25,16 @@ var _idle_intent := Intent.new()
 
 func _ready() -> void:
 	hp = data.max_hp
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = data.proto_color
-	_body.material_override = mat
+	if data.model:
+		var model: Node3D = data.model.instantiate()
+		model.scale = Vector3.ONE * data.model_scale
+		_visual.add_child(model)
+		_body.hide()
+		$Visual/Nose.hide()
+	else:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = data.proto_color
+		_body.material_override = mat
 	_refresh_tag()
 
 
