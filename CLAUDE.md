@@ -1,6 +1,13 @@
 # CLAUDE.md
 
-Projeto de jogo: action-roguelike top-down co-op (até 4, com IA) com quatro gatos no apocalipse. Fase atual: **conceito**, ainda sem código.
+Projeto de jogo: action-roguelike top-down co-op (até 4, com IA) com quatro gatos no apocalipse. Fase atual: **protótipo cinza (Fase 1)** em **Godot 4.7 + GDScript**.
+
+## Código
+- Rodar testes: `godot --headless --path . --script res://tests/smoke_test.gd` (o executável aqui é `Godot_v4.7.2-stable_win64_console.exe`).
+- Identificadores de código em inglês; comentários e docs em PT-BR.
+- Nenhum texto visível fixo no código: use chaves em `game/i18n/textos.csv` (EN + PT-BR) e `tr()`.
+- Gatos só executam `Intent`; quem decide é o controller (`PlayerController`, `AIController`, depois rede). Não leia input dentro do `Cat`.
+- Valores de balanceamento ficam nos `.tres` de `game/characters/data/`, não no código.
 
 ## Antes de qualquer trabalho
 1. Leia `README.md` e `docs/DECISOES.md` (o que está decidido, o que está proposto e o que está em aberto).

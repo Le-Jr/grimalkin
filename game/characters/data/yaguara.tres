@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CatData" format=3]
+
+[ext_resource type="Script" path="res://game/characters/cat_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"yaguara"
+name_key = "CAT_YAGUARA"
+role_key = "ROLE_PALADIN"
+max_hp = 150.0
+move_speed = 4.5
+dash_speed = 12.0
+dash_duration = 0.15
+dash_cooldown = 1.0
+iframe_duration = 0.18
+proto_color = Color(0.85, 0.69, 0.48, 1)

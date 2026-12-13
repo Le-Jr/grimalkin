@@ -30,4 +30,28 @@ Roguelike de ação **3D estilizado em top-down (câmera isométrica 3/4)** com 
 
 ## Status
 
-**Fase 0: conceito/pré-produção.** Ainda não há código. Veja [docs/08-roadmap.md](docs/08-roadmap.md).
+**Fase 1: protótipo cinza (iniciado em 2026-12-13).** Veja [docs/08-roadmap.md](docs/08-roadmap.md).
+
+## Como rodar
+
+Requer **Godot 4.7** (Forward+).
+
+- **Editor:** abra o `project.godot` no Godot e aperte F5.
+- **Teste de fumaça:** `godot --headless --path . --script res://tests/smoke_test.gd` (num clone novo, rode antes `godot --headless --path . --import`).
+
+**Comandos do protótipo:** teclado WASD (mover), Espaço (esquiva), Q/E (trocar de gato). Controle: Start entra no jogo, Back sai, LB/RB troca de gato, B esquiva.
+
+## Código
+
+```
+project.godot
+game/
+  main.tscn / main.gd   # cena inicial do protótipo
+  core/                 # Intent, controllers base e de jogador, Party (grupo), câmera
+  characters/           # Cat (CharacterBody3D) + CatData; data/ com as 4 classes (.tres)
+  ai/                   # AIController (IA companheira)
+  world/rooms/          # salas (arena cinza)
+  ui/                   # HUD
+  i18n/textos.csv       # todos os textos, EN e PT-BR
+tests/                  # testes headless
+```

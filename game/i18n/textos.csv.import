@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cd58n305w3mv2"
+
+[deps]
+
+files=["res://game/i18n/textos.en.translation", "res://game/i18n/textos.pt_BR.translation"]
+
+source_file="res://game/i18n/textos.csv"
+dest_files=["res://game/i18n/textos.en.translation", "res://game/i18n/textos.pt_BR.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

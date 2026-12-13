@@ -16,12 +16,14 @@
 
 ## Fase 1: Protótipo de combate (cinza)
 **Objetivo:** "é divertido controlar os gatos?"
-- [ ] Movimento, esquiva, câmera top-down
+- [x] Projeto Godot criado, padrão Controller (Intent) e textos EN/PT-BR *(2026-12-13)*
+- [x] Movimento, esquiva (com i-frames), câmera top-down *(2026-12-13)*
 - [ ] As 4 classes com ataque + especial (formas geométricas, sem arte)
 - [ ] 3 tipos de Apagados
-- [ ] 1 sala de arena
-- [ ] Co-op local 2 a 4 jogadores
-- [ ] Troca jogador ↔ IA (IA básica)
+- [x] 1 sala de arena *(2026-12-13)*
+- [x] Co-op local 2 a 4 jogadores: entrar/sair com controle no meio da partida *(2026-12-13, falta testar com controles reais)*
+- [x] Troca jogador ↔ IA (IA básica: segue o líder em formação) *(2026-12-13)*
+- [ ] Mira com mouse no teclado
 
 ## Fase 2: Vertical slice
 **Objetivo:** 1 bioma jogável com cara de jogo final.

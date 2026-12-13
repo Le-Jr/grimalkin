@@ -20,6 +20,9 @@ Registre aqui toda decisão de design (com data e motivo) e mova perguntas de "E
 | 2026-12-08 | **Solo: pode trocar de gato a qualquer momento**, inclusive em combate | Pedido do criador |
 | 2026-12-08 | **Idiomas: inglês e PT-BR** desde o início (por enquanto) | Pedido do criador. Textos externalizados para facilitar novos idiomas depois |
 | 2026-12-08 | Antagonista: entidade cósmica antiga e desconhecida. Missão dada pela protetora da Terra: reiniciar o planeta e destruir a entidade | Pedido do criador |
+| 2026-12-13 | **Projeto iniciado em Godot 4.7.2 com GDScript**, `project.godot` na raiz do repositório e código em `game/` | Versão instalada na máquina. GDScript itera rápido e não exige .NET. Reversível enquanto o código for pequeno |
+| 2026-12-13 | Código com identificadores em inglês e comentários em PT-BR. Textos do jogo em `game/i18n/textos.csv` | Segue a API do Godot e os nomes da arquitetura (doc 07). Localização desde o dia 1 |
+| 2026-12-13 | Gatos não colidem entre si (só com o mundo) | Co-op em tela compartilhada sem gatos se bloqueando. Revisar quando houver empurrões/knockback |
 
 ## Propostas (aguardando aprovação)
 
@@ -33,6 +36,7 @@ Registre aqui toda decisão de design (com data e motivo) e mova perguntas de "E
 | Reinício como loop temporal na história; manter só o contador de **Ciclo** para diálogos de "já vi isso" | [01](01-enredo.md), [03](03-gameplay.md) |
 | Chapéu de alumínio / olhos fechados / coroa de espinhos / encarar o sussurro como motivo de cada um ter sobrevivido | [01](01-enredo.md) |
 | Co-op local primeiro, online depois | [07](07-tecnico.md) |
+| Recarga de **1 s** na troca de gato no solo (já no protótipo, fácil de mudar em `Party.SWAP_COOLDOWN`) | [03](03-gameplay.md) |
 
 ## Em aberto
 

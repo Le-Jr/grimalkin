@@ -1,0 +1,14 @@
+keys,en,pt_BR
+CAT_LUMI,Lumi,Lumi
+CAT_POTIRA,Potira,Potira
+CAT_YAGUARA,Yaguara,Yaguara
+CAT_KAGE,Kage,Kage
+ROLE_MAGE,Mage,Mago
+ROLE_HEALER,Healer,Curandeira
+ROLE_PALADIN,Paladin,Paladino
+ROLE_SAMURAI,Samurai,Samurai
+CTRL_AI,AI,IA
+CTRL_PLAYER,P%d,J%d
+CTRL_KEYBOARD,keyboard,teclado
+CTRL_GAMEPAD,gamepad %d,controle %d
+HUD_HINT,"WASD: move · Space: dodge · Q/E: switch cat · Gamepad: Start joins, Back leaves, LB/RB switch","WASD: mover · Espaço: esquiva · Q/E: trocar de gato · Controle: Start entra, Back sai, LB/RB troca"
