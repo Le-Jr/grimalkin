@@ -23,12 +23,15 @@
 **Objetivo:** "é divertido controlar os gatos?"
 - [x] Projeto Godot criado, padrão Controller (Intent) e textos EN/PT-BR *(2026-12-13)*
 - [x] Movimento, esquiva (com i-frames), câmera top-down *(2026-12-13)*
-- [ ] As 4 classes com ataque + especial (formas geométricas, sem arte)
-- [ ] 3 tipos de Apagados
+- [x] As 4 classes com ataque + especial (formas geométricas, sem arte) *(2026-12-13)*
+  - [ ] Habilidade 2, supremo, golpe carregado da Yaguara, Fera Desperta
+- [x] 3 tipos de Apagados: Andarilho, Corredor, Inchado, em ondas *(2026-12-13)*
+- [x] Caído e reviver (Potira 2x), IA companheira que luta *(2026-12-13)*
+  - [ ] Desvio de obstáculos (navegação) para IA e inimigos
 - [x] 1 sala de arena *(2026-12-13)*
 - [x] Co-op local 2 a 4 jogadores: entrar/sair com controle no meio da partida *(2026-12-13, falta testar com controles reais)*
 - [x] Troca jogador ↔ IA (IA básica: segue o líder em formação) *(2026-12-13)*
-- [ ] Mira com mouse no teclado
+- [x] Mira com mouse no teclado *(2026-12-13)*
 
 ## Fase 2: Vertical slice
 **Objetivo:** 1 bioma jogável com cara de jogo final.

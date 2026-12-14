@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/enemies/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://game/enemies/inchado.gd" id="2_beh"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"inchado"
+name_key = "ENEMY_BLOATED"
+behavior = ExtResource("2_beh")
+max_hp = 35.0
+move_speed = 1.8
+knockback_resist = 0.6
+damage = 24.0
+attack_range = 1.8
+windup = 1.0
+explode_radius = 2.8
+death_explode_radius = 2.2
+death_damage = 14.0
+explode_enemy_mult = 0.5
+puddle_radius = 2.2
+puddle_duration = 4.0
+puddle_dps = 6.0
+body_color = Color(0.5, 0.45, 0.47, 1)
+height = 1.5
+width = 0.55

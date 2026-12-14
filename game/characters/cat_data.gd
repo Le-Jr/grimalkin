@@ -18,6 +18,12 @@ extends Resource
 @export var dash_cooldown: float = 0.6
 @export var iframe_duration: float = 0.25
 
+@export_group("Combate")
+## Habilidades da classe (ataque + especial) com os valores de balanceamento.
+@export var kit: ClassKit
+## Multiplicador da velocidade para reviver aliados (Potira: 2x, docs/03-gameplay.md)
+@export var revive_speed: float = 1.0
+
 @export_group("Visual")
 ## Modelo 3D (glTF exportado de art/blender/). Sem modelo, o gato aparece como cápsula cinza.
 @export var model: PackedScene

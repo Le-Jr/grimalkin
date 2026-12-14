@@ -14,9 +14,11 @@ var party: Party
 
 var _camera := Camera3D.new()
 var _distance := min_distance
+var _trauma := 0.0 ## Tremida de tela (0..1), cai com o tempo
 
 
 func _ready() -> void:
+	add_to_group(&"camera_rig")
 	_camera.fov = fov
 	_camera.rotation_degrees.x = -pitch_degrees
 	add_child(_camera)
@@ -30,6 +32,15 @@ func _process(delta: float) -> void:
 	global_position = global_position.lerp(_target_center(), t)
 	_distance = lerpf(_distance, clampf(min_distance + _spread() * spread_zoom, min_distance, max_distance), t)
 	_place_camera()
+	_trauma = maxf(0.0, _trauma - delta * 2.0)
+	var k := _trauma * _trauma
+	_camera.h_offset = k * 0.35 * sin(Time.get_ticks_msec() * 0.071)
+	_camera.v_offset = k * 0.35 * sin(Time.get_ticks_msec() * 0.053 + 1.3)
+
+
+## Tremida curta para golpes pesados e explosões.
+func shake(amount: float) -> void:
+	_trauma = minf(1.0, _trauma + amount)
 
 
 func _place_camera() -> void:

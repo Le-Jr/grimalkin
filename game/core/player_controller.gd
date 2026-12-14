@@ -10,8 +10,12 @@ var player_index: int
 var device: int
 var cat: Cat
 var swap_cooldown_left := 0.0
+## Teclado + mouse: a mira segue o mouse depois que ele se mexe ou clica;
+## atacar pelas teclas volta para a mira pela direção do movimento.
+var mouse_aim := false
 
 var _prev_buttons := {}
+var _prev_mouse := Vector2(-1, -1)
 
 
 func _init(p_index: int, p_device: int) -> void:
@@ -23,7 +27,7 @@ func is_human() -> bool:
 	return true
 
 
-func update(_cat: Cat, delta: float) -> void:
+func update(cat_: Cat, delta: float) -> void:
 	swap_cooldown_left = maxf(0.0, swap_cooldown_left - delta)
 	var i := Intent.new()
 	if device == KEYBOARD:
@@ -31,6 +35,8 @@ func update(_cat: Cat, delta: float) -> void:
 		i.dash = Input.is_action_just_pressed("dash")
 		i.attack = Input.is_action_pressed("attack")
 		i.special = Input.is_action_just_pressed("special")
+		i.special_held = Input.is_action_pressed("special")
+		_keyboard_aim(cat_, i)
 		i.skill2 = Input.is_action_just_pressed("skill2")
 		i.ultimate = Input.is_action_just_pressed("ultimate")
 		i.interact = Input.is_action_pressed("interact")
@@ -41,12 +47,43 @@ func update(_cat: Cat, delta: float) -> void:
 		i.dash = _just_pressed(JOY_BUTTON_B)
 		i.attack = Input.is_joy_button_pressed(device, JOY_BUTTON_X)
 		i.special = _just_pressed(JOY_BUTTON_Y)
+		i.special_held = Input.is_joy_button_pressed(device, JOY_BUTTON_Y)
 		i.skill2 = _just_pressed(JOY_BUTTON_A)
 		i.ultimate = _just_pressed(JOY_BUTTON_RIGHT_STICK)
 		i.interact = Input.is_joy_button_pressed(device, JOY_BUTTON_A)
 		i.swap = int(_just_pressed(JOY_BUTTON_RIGHT_SHOULDER)) - int(_just_pressed(JOY_BUTTON_LEFT_SHOULDER))
 		i.leave = _just_pressed(JOY_BUTTON_BACK)
 	intent = i
+
+
+func _keyboard_aim(cat_: Cat, i: Intent) -> void:
+	var vp := cat_.get_viewport()
+	var cam := vp.get_camera_3d()
+	if cam == null:
+		return
+	var mouse := vp.get_mouse_position()
+	var clicked := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	if clicked or (_prev_mouse.x >= 0.0 and mouse.distance_to(_prev_mouse) > 2.0):
+		mouse_aim = true
+	elif (Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("special")) and not clicked:
+		mouse_aim = false
+	_prev_mouse = mouse
+	if not mouse_aim:
+		return
+	# Raio da câmera até o plano do chão (y = 0).
+	var origin := cam.project_ray_origin(mouse)
+	var normal := cam.project_ray_normal(mouse)
+	if absf(normal.y) < 0.001:
+		return
+	var t := -origin.y / normal.y
+	if t <= 0.0:
+		return
+	var point := origin + normal * t
+	i.has_target_point = true
+	i.target_point = point
+	var to := Combat.flat(point - cat_.global_position)
+	if to.length() > 0.2:
+		i.aim = Vector2(to.x, to.z).normalized()
 
 
 func label() -> String:

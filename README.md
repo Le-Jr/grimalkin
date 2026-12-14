@@ -37,9 +37,13 @@ Roguelike de ação **3D estilizado em top-down (câmera isométrica 3/4)** com 
 Requer **Godot 4.7** (Forward+).
 
 - **Editor:** abra o `project.godot` no Godot e aperte F5.
-- **Teste de fumaça:** `godot --headless --path . --script res://tests/smoke_test.gd` (num clone novo, rode antes `godot --headless --path . --import`).
+- **Testes:** `godot --headless --path . --script res://tests/smoke_test.gd` (grupo, troca, co-op, textos) e `godot --headless --path . --script res://tests/combat_test.gd` (habilidades, Apagados, reviver, ondas, IA). Num clone novo, rode antes `godot --headless --path . --import`.
 
-**Comandos do protótipo:** teclado WASD (mover), Espaço (esquiva), Q/E (trocar de gato). Controle: Start entra no jogo, Back sai, LB/RB troca de gato, B esquiva.
+**Comandos do protótipo:**
+- **Teclado + mouse:** WASD move, o mouse mira, J ou clique esquerdo ataca (segure para o combo), K ou clique direito usa o especial (com o Kage, segure e solte na hora certa), F (segurar) revive, Espaço esquiva, Q/E troca de gato.
+- **Controle:** Start entra no jogo, Back sai, analógico esquerdo move, direito mira, X ataca, Y especial (segurar com o Kage), A (segurar) revive, B esquiva, LB/RB troca de gato.
+
+A arena manda ondas de Apagados que crescem; se o time inteiro cair, recomeça da onda 1.
 
 ## Código
 
@@ -49,9 +53,12 @@ game/
   main.tscn / main.gd   # cena inicial do protótipo
   core/                 # Intent, controllers base e de jogador, Party (grupo), câmera
   characters/           # Cat (CharacterBody3D) + CatData; data/ com as 4 classes (.tres)
+  characters/kits/      # habilidades de cada classe (ClassKit + .tres de balanceamento)
+  combat/               # Hit, consultas de área, projéteis, áreas no chão, efeitos geométricos
+  enemies/              # Enemy (base) + Andarilho, Corredor, Inchado; data/ com os .tres
   ai/                   # AIController (IA companheira)
-  world/rooms/          # salas (arena cinza)
-  ui/                   # HUD
+  world/                # salas (arena cinza) e WaveDirector (ondas)
+  ui/                   # HUD e barras de vida
   i18n/textos.csv       # todos os textos, EN e PT-BR
 tests/                  # testes headless
 assets/characters/      # modelos .glb importados pelo Godot (gerados, não edite à mão)

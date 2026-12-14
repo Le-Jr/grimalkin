@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/characters/cat_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://assets/characters/yaguara/yaguara.glb" id="2_model"]
+[ext_resource type="Resource" path="res://game/characters/kits/yaguara_kit.tres" id="3_kit"]
 
 [resource]
 script = ExtResource("1_data")
@@ -14,6 +15,7 @@ dash_speed = 12.0
 dash_duration = 0.15
 dash_cooldown = 1.0
 iframe_duration = 0.18
+kit = ExtResource("3_kit")
 model = ExtResource("2_model")
 model_scale = 1.15
 fur_length = 0.035
