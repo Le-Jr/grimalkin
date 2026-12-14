@@ -14,7 +14,7 @@ Câmera fixa (~45° a 55° de inclinação) com zoom dinâmico para enquadrar to
 ## Identidade visual: "fim do mundo épico, com gatos de verdade"
 
 A key art define o tom:
-- **Gatos com pelagem realista/fofa**, proporções de gato de verdade (não antropomorfizados demais), vestindo **equipamento improvisado e esfarrapado**.
+- **Gatos com pelagem fofa**, **antropomórficos** (de pé, sobre duas patas, como na key art), vestindo **equipamento improvisado e esfarrapado**. *(Decidido em 2026-12-13.)*
 - **Cenário:** ruína épica, fogo, fumaça, brasas, **luz dourada de pôr do sol**.
 - **Contraste:** o fofo dos gatos contra a escala do apocalipse.
 
@@ -23,7 +23,8 @@ A key art define o tom:
 **No jogo (3D):**
 - Modelos **mid-poly** com texturas **pintadas à mão** e **shader painterly** (sombreamento suave em faixas, bordas com leve pincelada, sem visual "plástico").
 - **Pelo estilizado:** shells/cards de pelo ou mechas modeladas + shader de rim light, para reproduzir o contraluz dourado da key art. Volume e silhueta fofa importam mais que fio a fio.
-- Proporções de **gato real** (como na key art), com cabeça levemente aumentada para leitura top-down.
+- **Antropomórficos** ✅ *(2026-12-13)*: andam **de pé (bípedes)**, usam as patas da frente como mãos, cabeça **grande** (cara de filhote no caso da Lumi) para leitura top-down. Continuam com cara, pelo, rabo e "gatisse" de gato de verdade: não viram humanos com orelha de gato.
+- **Implementação atual** (protótipo): `game/shaders/painterly*.gdshader` (sombra em faixas com tom arroxeado, pincelada por ruído, contraluz dourado) e pelo em camadas (`FurShells`, 8 shells) só nas partes de pelo; metais e vidro continuam PBR.
 - Acessórios como **peças separadas** (chapéu de alumínio, capa, coroa, katana...), o que facilita skins e física de pano.
 - **Física de pano/rig secundário** nas capas esfarrapadas (Mago, Paladino, e principalmente o manto do Samurai) e nas folhas da Curandeira.
 - **Iluminação em tempo real** para o fogo, as brasas, o brilho azul da ampulheta, o âmbar do orbe e a cor da corrupção. Pós-processamento: bloom, névoa volumétrica leve, partículas de brasa.

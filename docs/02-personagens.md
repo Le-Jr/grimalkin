@@ -3,6 +3,8 @@
 > **REGRA DE OURO:** a aparência dos quatro gatos é **canônica** e vem da key art `referencias/key-art-os-quatro-gatos.png`. Não mude cor de pelagem, olhos, acessórios nem silhueta. Variações (skins) só podem *somar* em cima dessa base, nunca substituir os elementos marcados como **[ÍCONE]**.
 >
 > Nomes **decididos** em 2026-12-08: Lumi, Potira, Yaguara, Kage.
+>
+> **Antropomórficos** (decidido em 2026-12-13): os quatro ficam e andam **de pé, sobre duas patas**, como na key art, e usam as patas da frente como mãos. Ver [06-direcao-de-arte.md](06-direcao-de-arte.md).
 
 Cena de referência: os quatro gatos sobre escombros de pedra, vistos de baixo (ângulo heroico), em uma cidade destruída e em chamas. Prédios em esqueleto, fumaça escura e brasas no ar. Luz dourada de pôr do sol vindo de trás, à direita, com contraluz nos pelos.
 

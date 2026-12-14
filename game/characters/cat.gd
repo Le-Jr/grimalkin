@@ -5,6 +5,8 @@ extends CharacterBody3D
 signal controller_changed(cat: Cat)
 
 const GRAVITY := 25.0
+## Velocidade (m/s) em que a animação de corrida roda em 1x.
+const WALK_ANIM_SPEED := 3.0
 
 @export var data: CatData
 
@@ -17,6 +19,7 @@ var _dash_cooldown_left := 0.0
 var _iframes_left := 0.0
 var _dash_dir := Vector3.ZERO
 var _idle_intent := Intent.new()
+var _anim: AnimationPlayer
 
 @onready var _visual: Node3D = $Visual
 @onready var _body: MeshInstance3D = $Visual/Body
@@ -29,6 +32,8 @@ func _ready() -> void:
 		var model: Node3D = data.model.instantiate()
 		model.scale = Vector3.ONE * data.model_scale
 		_visual.add_child(model)
+		FurShells.apply(model)
+		_anim = model.find_child("AnimationPlayer", true, false)
 		_body.hide()
 		$Visual/Nose.hide()
 	else:
@@ -89,6 +94,23 @@ func _physics_process(delta: float) -> void:
 
 	velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 	move_and_slide()
+	_update_animation()
+
+
+func _update_animation() -> void:
+	if _anim == null:
+		return
+	var speed := Vector2(velocity.x, velocity.z).length()
+	var anim_name := &"idle"
+	var anim_scale := 1.0
+	if is_dashing():
+		anim_name = &"dash"
+	elif speed > 0.4:
+		anim_name = &"walk"
+		anim_scale = clampf(speed / WALK_ANIM_SPEED, 0.6, 2.2)
+	if _anim.current_animation != anim_name:
+		_anim.play(anim_name, 0.12)
+	_anim.speed_scale = anim_scale
 
 
 func _start_dash(move: Vector3) -> void:
