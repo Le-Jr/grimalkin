@@ -60,4 +60,4 @@ art/blender/            # scripts do Blender que geram os modelos (fonte da verd
 art/renders/            # renders de conferência dos modelos
 ```
 
-**Modelos 3D:** requer **Blender 5.3**. Para regenerar a Lumi: `blender -b --python-exit-code 1 -P art/blender/lumi.py -- --render` (exporta `assets/characters/lumi/lumi.glb` com esqueleto e animações e renderiza vistas em `art/renders/`). Funções comuns aos gatos ficam em `art/blender/lib_gatos.py`; shaders pintados em `game/shaders/`.
+**Modelos 3D:** requer **Blender 5.3**. Um script por gato (`lumi.py`, `potira.py`, `yaguara.py`, `kage.py`). Para regenerar a Lumi: `blender -b --python-exit-code 1 -P art/blender/lumi.py -- --render` (exporta `assets/characters/lumi/lumi.glb` com esqueleto e animações e renderiza vistas em `art/renders/`). O corpo, o esqueleto e as animações comuns ficam em `art/blender/gato_base.py` (sobre `lib_gatos.py`); shaders pintados em `game/shaders/`. Depois de gerar um `.glb` novo, aponte o script de importação dele para `res://assets/import/cat_model_import.gd`.

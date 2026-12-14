@@ -131,11 +131,17 @@ class Part:
         self._finish(v, mat, smooth)
         return v
 
-    def cylinder_between(self, a, b, r1, r2, mat=0, segs=16, caps=True):
+    def box(self, center, size, mat=0, rot=None, smooth=False):
+        v = bmesh.ops.create_cube(self.bm, size=1.0)["verts"]
+        bmesh.ops.transform(self.bm, matrix=xform(center, size, rot), verts=v)
+        self._finish(v, mat, smooth)
+        return v
+
+    def cylinder_between(self, a, b, r1, r2, mat=0, segs=16, caps=True, smooth=True):
         a, b = Vector(a), Vector(b)
         d = b - a
         rot = d.to_track_quat("Z", "Y").to_matrix().to_4x4()
-        return self.cylinder((a + b) / 2, r1, r2, d.length, mat=mat, segs=segs, rot=rot, caps=caps)
+        return self.cylinder((a + b) / 2, r1, r2, d.length, mat=mat, segs=segs, rot=rot, caps=caps, smooth=smooth)
 
     def surface(self, f, nu, nv, wrap_u=False, wrap_v=False, mat=0, smooth=True, keep=None, uv=False):
         """Superfície paramétrica f(u, v) -> Vector, u e v em [0, 1]."""
@@ -191,7 +197,7 @@ class Part:
 
         return self.surface(f, nu, 1, wrap_u=True, mat=mat)
 
-    def tube(self, points, radius_fn, mat=0, nu=24, nv=12):
+    def tube(self, points, radius_fn, mat=0, nu=24, nv=12, uv=False):
         """Tubo ao longo de uma spline, com referenciais por transporte paralelo (não torce)."""
         def tangent(u):
             return (spline(points, min(u + 0.01, 1)) - spline(points, max(u - 0.01, 0))).normalized()
@@ -210,7 +216,7 @@ class Part:
             a = v * math.tau
             return spline(points, u) + (x * math.cos(a) + y * math.sin(a)) * radius_fn(u)
 
-        return self.surface(f, nu, nv, wrap_v=True, mat=mat)
+        return self.surface(f, nu, nv, wrap_v=True, mat=mat, uv=uv)
 
     def to_object(self, mats, parent, armature=None, rest_uv=False, fur_mask=None):
         bm = self.bm

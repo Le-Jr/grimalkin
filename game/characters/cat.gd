@@ -32,7 +32,7 @@ func _ready() -> void:
 		var model: Node3D = data.model.instantiate()
 		model.scale = Vector3.ONE * data.model_scale
 		_visual.add_child(model)
-		FurShells.apply(model)
+		FurShells.apply(model, data.fur_shells, data.fur_length)
 		_anim = model.find_child("AnimationPlayer", true, false)
 		_body.hide()
 		$Visual/Nose.hide()

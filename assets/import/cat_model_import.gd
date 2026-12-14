@@ -1,14 +1,14 @@
 @tool
 extends EditorScenePostImport
 ## Pós-importação dos modelos de gato vindos do Blender (art/blender/).
-## - Troca os materiais de pelo e pano pelos shaders pintados (game/shaders/).
+## - Troca os materiais pelos shaders pintados (game/shaders/): "pelo" -> pelo, "pano_*" -> tecido/couro/folha.
 ## - Deixa as animações de ciclo (idle, walk, dash) em loop.
 ## Metais, vidro e olhos continuam com o material PBR do glTF.
 
 const FUR_SHADER := preload("res://game/shaders/painterly_fur.gdshader")
 const CLOTH_SHADER := preload("res://game/shaders/painterly_cloth.gdshader")
 const FUR_MATERIALS := ["pelo"]
-const CLOTH_MATERIALS := ["capa", "couro", "barbante"]
+const CLOTH_PREFIX := "pano_"
 const LOOPING := ["idle", "walk", "dash"]
 
 
@@ -47,7 +47,7 @@ func _replacement(old: Material) -> Material:
 	mat.resource_name = name
 	if name in FUR_MATERIALS:
 		mat.shader = FUR_SHADER
-	elif name in CLOTH_MATERIALS:
+	elif name.begins_with(CLOTH_PREFIX):
 		mat.shader = CLOTH_SHADER
 		mat.set_shader_parameter("albedo", std.albedo_color)
 		if std.albedo_texture:

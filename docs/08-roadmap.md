@@ -15,6 +15,7 @@
   - [x] Lumi modelada em low-poly estilizado (Blender por script, ~21k tris) e no jogo *(2026-12-13)*
   - [x] Lumi antropomórfica (de pé), shader pintado, pelo em shells e contraluz *(2026-12-13)*
   - [x] Rig e animações idle, corrida e esquiva *(2026-12-13)*
+  - [x] Potira, Yaguara e Kage no mesmo padrão (base comum `gato_base.py`) *(2026-12-13)*
   - [ ] Física de pano na capa, LOD do pelo, animações de ataque/especial/dano/vitória
 - [ ] Teste de shader de pelo e física de capa no Godot
 

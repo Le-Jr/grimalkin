@@ -25,6 +25,7 @@ Registre aqui toda decisão de design (com data e motivo) e mova perguntas de "E
 | 2026-12-13 | **Modelos dos gatos gerados por script no Blender 5.3** (`art/blender/`) → glTF → Godot. Low-poly estilizado com acessórios em peças separadas; começa pela Lumi | Escolha do criador. Gratuito, reprodutível e versionável. Base para o protótipo, não arte final |
 | 2026-12-13 | **Gatos antropomórficos:** andam de pé (bípedes), patas da frente como mãos, cabeça grande. Substitui "proporções de gato real" do doc 06 | Pedido do criador. Combina com a key art (os quatro estão de pé/eretos) e com o equipamento que carregam |
 | 2026-12-13 | Acabamento do protótipo: shader **pintado** (faixas + pincelada + contraluz) e **pelo em camadas** (shells) no Godot; rig de 17 ossos e animações idle/walk/dash geradas por script no Blender | Primeira versão do "teste de estilo 3D" do roadmap |
+| 2026-12-13 | **Os quatro gatos modelados** (protótipo): Potira, Yaguara e Kage seguem o mesmo pipeline da Lumi, com escala de altura relativa (Yaguara 1,18 > Kage 1,08 > Lumi 1,0 > Potira 0,97) | Yaguara "é o mais alto" (doc 02). Demais proporções escolhidas para a silhueta de cada um |
 | 2026-12-13 | Gatos não colidem entre si (só com o mundo) | Co-op em tela compartilhada sem gatos se bloqueando. Revisar quando houver empurrões/knockback |
 
 ## Propostas (aguardando aprovação)
@@ -50,4 +51,8 @@ Registre aqui toda decisão de design (com data e motivo) e mova perguntas de "E
 - [ ] **Ecos** (parte das melhorias sobrevive ao reinício): manter como possibilidade. Avaliar em playtest ou como modo mais leve.
 - [ ] **Tamanho da equipe e orçamento**, que definem o escopo real.
 - [ ] Ordem dos atos fixa ou escolhida pelo jogador?
+- [ ] **Detalhes que o doc 02 não define e foram escolhidos no modelo** (confirmar ou corrigir):
+  - Kage: **patas escuras** (o doc só fala de peito, focinho e queixo brancos), **katana no quadril esquerdo** com o cabo para a frente (lado tradicional; na key art ela aparece à direita da imagem) e **rabo baixo**, por baixo do manto.
+  - Yaguara: cor do **frasco** (vidro vermelho-alaranjado com brilho fraco) e corrente pendurada na frente do cinto.
+  - Potira: patas laranja-claras (não aparecem na key art).
 - [ ] **Lado da luneta e da lanterna da Lumi:** `02-personagens.md` diz "luneta do lado esquerdo dele", mas na key art a luneta está do lado direito *dele* (esquerda de quem olha) e a lanterna do lado esquerdo. O modelo segue a key art; corrigir o texto ou o modelo.

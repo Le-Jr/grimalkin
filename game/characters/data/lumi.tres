@@ -16,4 +16,6 @@ dash_cooldown = 0.6
 iframe_duration = 0.25
 model = ExtResource("2_model")
 model_scale = 1.15
+fur_length = 0.02
+fur_shells = 8
 proto_color = Color(0.94, 0.86, 0.7, 1)

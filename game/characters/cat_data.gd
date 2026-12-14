@@ -23,6 +23,9 @@ extends Resource
 @export var model: PackedScene
 ## Escala do modelo no jogo. Cabeça e ícones podem ser exagerados para ler na câmera de cima.
 @export var model_scale: float = 1.0
+## Pelo em camadas (FurShells): comprimento em metros e número de camadas. 0 camadas = sem pelo extra.
+@export var fur_length: float = 0.02
+@export_range(0, 16) var fur_shells: int = 8
 
 @export_group("Protótipo")
 ## Cor da cápsula no protótipo cinza. Não é arte: a aparência canônica está em docs/02-personagens.md.
